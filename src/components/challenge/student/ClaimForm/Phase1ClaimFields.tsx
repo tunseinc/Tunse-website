@@ -37,9 +37,10 @@ export function Phase1ClaimFields({ phaseId }: { phaseId: number }) {
                 <Input placeholder="Full name as registered on Tunse" />
             </Form.Item>
             <Form.Item
-                label="Phone number used on Tunse"
+                label="Recruit's phone number on Tunse"
                 name="recruitPhone"
-                rules={[{ required: true, message: "Enter the exact phone number used to register on Tunse" }]}
+                rules={[{ required: true, message: "Enter the phone number the recruit used to register on Tunse" }]}
+                extra="The recruit's own number — not yours."
             >
                 <Input addonBefore="+234" placeholder="801 234 5678" />
             </Form.Item>

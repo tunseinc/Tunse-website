@@ -39,9 +39,10 @@ export function Phase2ClaimFields({ phaseId }: { phaseId: number }) {
                 <Input placeholder={isVendor ? "Business name" : "Full name as registered on Tunse"} />
             </Form.Item>
             <Form.Item
-                label="Phone number used on Tunse"
+                label={isVendor ? "Vendor's phone number on Tunse" : "Recruit's phone number on Tunse"}
                 name="recruitPhone"
                 rules={[{ required: true }]}
+                extra={isVendor ? "The vendor's own number — not yours." : "The recruit's own number — not yours."}
             >
                 <Input addonBefore="+234" placeholder="801 234 5678" />
             </Form.Item>

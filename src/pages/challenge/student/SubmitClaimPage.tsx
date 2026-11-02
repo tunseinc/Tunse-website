@@ -1,4 +1,5 @@
 import { Alert, Button, Card, Descriptions, Empty, Form, Result, Steps } from "antd"
+import { isAxiosError } from "axios"
 import dayjs from "dayjs"
 import { useState } from "react"
 import { Link } from "react-router"
@@ -9,6 +10,7 @@ import { Phase2ClaimFields } from "../../../components/challenge/student/ClaimFo
 import { Phase3ClaimFields } from "../../../components/challenge/student/ClaimForm/Phase3ClaimFields"
 import { priorityCategories } from "../../../data/challenge"
 import useDocumentHead from "../../../hooks/use-document-head"
+import type { ApiValidationError } from "../../../lib/api/client"
 import { useActivePhase } from "../../../features/challenge/phases/usePhases"
 import { useClaimTypesForPhase } from "../../../features/challenge/claimTypes/useClaimTypes"
 import { useSubmitClaim } from "../../../features/challenge/claims/useClaims"
@@ -130,7 +132,11 @@ export default function SubmitClaimPage() {
                     showIcon
                     className="mb-4"
                     message="Could not submit claim"
-                    description="Please check your details — this recruit or claim may already be on file."
+                    description={
+                        (isAxiosError<ApiValidationError>(submitMutation.error) &&
+                            Object.values(submitMutation.error.response?.data?.errors ?? {})[0]?.[0]) ||
+                        "Please check your details — this recruit or claim may already be on file."
+                    }
                 />
             )}
 
