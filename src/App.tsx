@@ -8,6 +8,7 @@ import AboutUs from "./pages/about-us"
 import PrivacyPolicy from "./pages/privacy"
 import VerificationLinkExpired from "./pages/verification-link-expired/verification-link-expired"
 import SupportPage from "./pages/support"
+import { PaymentCallbackPage, PaymentCancelledPage } from "./pages/payment/PaymentNotice"
 
 const ChallengeRoutes = lazy(() => import("./pages/challenge/ChallengeRoutes"))
 
@@ -25,6 +26,8 @@ function App() {
         <Route path="/verification-link-expired" element={<VerificationLinkExpired />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/support" element={<SupportPage />} />
+        <Route path="/payment/callback" element={<PaymentCallbackPage />} />
+        <Route path="/payment/cancelled" element={<PaymentCancelledPage />} />
         <Route
           path="/challenge/*"
           element={
